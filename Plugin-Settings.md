@@ -16,3 +16,9 @@ Plugins can implement a number of properties and functions to configure how the 
 
 #### resize
 A new function called `resize()` will be called on a plugin, if it is implemented, when the user resizes a plugin
+
+#### Duplicating an existing plugin
+Plugins can duplicate other plugins without having to copy the source code to new directories.  The example ["custom_layer_selector"](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/custom_layer_selector) plugin shows how to configure a new plugin that uses the existing layer selector plugin, but with a new name, settings and icon.
+
+#### Splash Screen
+Infographics can be show at startup as demonstrated in the [identify point](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/identify_point) example plugin
