@@ -10,7 +10,9 @@ Best practices for printing are:
 
 and example default export category would be:
 
-`"export": {
+```javascript
+"export": {
         "printServerUrl": "http://yourserver.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task",
         "customPrintTemplatePrefix": "Letter ANSI A GeositeFramework"
- }`
+ }
+```
