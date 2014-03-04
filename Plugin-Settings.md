@@ -1,0 +1,15 @@
+Plugins can implement a number of properties and functions to configure how the framework interacts with it.
+
+**toolbarName**: The name that will appear in the sidebar.
+
+**fullName**: The text that will appear when hovering over the plugin icon
+
+**infoGraphic**: (optional) relative path to an image to use as a splash screen when starting a plugin.  If not provided, no splash screen will be shown.
+
+**allowIdentifyWhenActive**: true|false, Should the framework call an `identify()` function on the plugin to get info back for a map click?
+
+**resizable**: true|false, can the user resize the plugin window, or is it fixed?
+
+**width**: number in pixels for the initial plugin width
+
+**height**: number in pixels for the initial plugin height
