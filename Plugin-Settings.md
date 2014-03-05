@@ -10,9 +10,9 @@ Plugins can implement a number of properties and functions to configure how the 
 
 **resizable**: true|false, can the user resize the plugin window, or is it fixed?
 
-**width**: number in pixels for the initial plugin width
+**width**: (optional, default 300) number in pixels for the initial plugin width
 
-**height**: number in pixels for the initial plugin height
+**height**: (optional, default 400) number in pixels for the initial plugin height
 
 #### resize
 A new function called `resize()` will be called on a plugin, if it is implemented, when the user resizes a plugin
