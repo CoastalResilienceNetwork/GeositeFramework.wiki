@@ -6,7 +6,7 @@ The best source of information on settings available in region.json is to look a
 [region.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/region.json) and the corresponding [regionSchema.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/App_Data/regionSchema.json) file which describes allowable attributes and their types.
 
 #### headerLinks
-An array of links to display on the top bar of the site.  Links are defined with "text" and "url" attributes.  They can also contain `"popup": true` which will open a model dialog with the contents of `url` embedded in an iframe.  Can be a relative or absolute URL.  A special header link is available to engage the site's tour feature, just add: `{ "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}` to the link array
+An array of links to display on the top bar of the site.  Links are defined with "text" and "url" attributes.  They can also contain `"popup": true` which will open a model dialog with the contents of `url` embedded in an iframe.  Can be a relative or absolute URL.  A special header link is available to engage the site's tour feature, just add: `{ "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}` to the link array.
 
 Example:
 ```javascript
@@ -15,6 +15,17 @@ Example:
         { "text": "GIS", "url": "http://en.wikipedia.org/wiki/Geographic_information_system" },
         { "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}
     ]
+```
+
+To convert a menu item into a dropdown menu, add an array of links to an `item` attribute:
+
+```javascript
+    "headerLinks": [
+        { "text": "Azavea", "url": "#", "items": [
+           { "text": "Azavea", "url": "http://www.azavea.com/" },
+           { "text": "GIS", "popup": true, "url": "http://gis.com" }
+          ]
+        },
 ```
 
 #### pluginFolders
