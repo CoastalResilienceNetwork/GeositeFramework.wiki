@@ -27,6 +27,12 @@ To convert a menu item into a dropdown menu, add an array of links to an `item` 
           ]
         },
 ```
+#### googleAnalyticsPropertyId
+string such as "UA-11110260-0" for the google Analytics property ID that this application is tracked by.
+
+```javascript
+"googleAnalyticsPropertyId": "UA-11110260-0"
+```
 
 #### pluginFolders
 array of strings which list folders that include plugins to load for this application.  Folders are relative to app root.
