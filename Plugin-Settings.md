@@ -22,3 +22,10 @@ Plugins can duplicate other plugins without having to copy the source code to ne
 
 #### Splash Screen
 Infographics can be show at startup as demonstrated in the [identify point](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/identify_point) example plugin
+
+#### Export Text
+Plugins can use two export as text options from the ``app`` object that is passed in during initialization.
+
+  * ``app.downloadAsCSv`` takes a JSON array of arrays (ex: ```[["one", 2, "thrice"], ["blue", "red", true]]```) and a file name (ex: "my_download.csv") and initiates a download of that data as CSV.
+  * ``app.downloadAsPlainText`` takes a string and a filename, and returns the string unchanged as a file download.
+
