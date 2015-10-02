@@ -29,3 +29,4 @@ Plugins can use two export as text options from the ``app`` object that is passe
   * ``app.downloadAsCSv`` takes a JSON array of arrays (ex: ```[["one", 2, "thrice"], ["blue", "red", true]]```) and a file name (ex: "my_download.csv") and initiates a download of that data as CSV.
   * ``app.downloadAsPlainText`` takes a string and a filename, and returns the string unchanged as a file download.
 
+See [Draw & Report](https://github.com/CoastalResilienceNetwork/draw-and-report/blob/master/main.js#L138) for an example implementation.
