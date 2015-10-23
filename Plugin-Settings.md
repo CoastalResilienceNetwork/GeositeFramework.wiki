@@ -30,3 +30,30 @@ Plugins can use two export as text options from the ``app`` object that is passe
   * ``app.downloadAsPlainText`` takes a string and a filename, and returns the string unchanged as a file download.
 
 See [Draw & Report](https://github.com/CoastalResilienceNetwork/draw-and-report/blob/master/main.js#L138) for an example implementation.
+
+#### Custom Plugin Print
+Plugins can request to control the browser print function by providing a `@print media` css file.  The framework supports a UI, optional preview map and print-only sandbox element for the plugin to arrange elements after their own taste and needs.
+
+##### Options
+Allow the framework to put a custom print button for this plugin
+
+`hasCustomPrint`: `true | *false*`
+
+Show a print preview map for plugin printing
+
+`usePrintPreviewMap`: `true | *false*`
+
+The [width, height] of the print preview map
+
+`previewMapSize`: `[500, 400]`
+
+A function which is called on the plugin object prior to printing, allowing the construction of a print preview map and sandbox elements.
+
+`beforePrint`: `function (printDeferred, $printSandbox, previewMap)`
+* `printDeferred`: deferred object to resolve when the printing can commence
+* `$printSandbox`: DOM element which the framework provides for printable element arrangement
+* `previewMap`: an ESRI map object for the print preview, if `usePrintPreviewMap` is true
+
+A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
+
+A sample implementation can be found in the [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L35-L44).
