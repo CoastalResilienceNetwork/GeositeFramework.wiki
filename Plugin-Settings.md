@@ -54,6 +54,17 @@ A function which is called on the plugin object prior to printing, allowing the 
 * `$printSandbox`: DOM element which the framework provides for printable element arrangement
 * `previewMap`: an ESRI map object for the print preview, if `usePrintPreviewMap` is true
 
+##### Page orientation
+If you want to lock the user into a particular print orientation (landscape or portrait), you can use the `@page size` directive in your `print.css` file, like so:
+
+```css
+    @page { 
+        size: landscape;
+    }
+```
+
+##### Controlling when the print button is displayed
 A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
 
+##### Sample implementation
 A sample implementation can be found in the [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L35-L44).
