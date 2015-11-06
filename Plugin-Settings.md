@@ -55,7 +55,7 @@ A function which is called on the plugin object prior to printing, allowing the 
 * `previewMap`: an ESRI map object for the print preview, if `usePrintPreviewMap` is true
 
 ##### Page orientation
-If you want to lock the user into a particular print orientation (landscape or portrait), you can use the `@page size` directive in your `print.css` file, like so:
+If you want to lock the user into a particular print orientation (landscape or portrait), you can use the `@page size` directive in your `print.css` file, like so (may only work in chrome):
 
 ```css
     @page { 
