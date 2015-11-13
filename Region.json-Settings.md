@@ -89,3 +89,6 @@ Example:
 ```javascript
 "identifyBlacklist": ["OBJECTID", "OBJECTID_1"]
 ```
+
+#### identifyEnabled (`false` by default)
+The framework will not interpret map mouse clicks as a request to identify features from layers currently loaded to the map.  Adding `identifyEnabled: true` will restore this functionality to the instance.
