@@ -1,3 +1,11 @@
 Welcome to the GeositeFramework wiki!
 
 [Export Options](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Export-Options)
+
+[Layer Selector Settings](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Layer-Selector-Settings)
+
+[Plugin Settings](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Plugin-Settings)
+
+[Region.json Settings](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Region.json-Settings)
+
+[Site Tour](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Site-Tour)
