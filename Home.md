@@ -9,3 +9,5 @@ Welcome to the GeositeFramework wiki!
 [Region.json Settings](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Region.json-Settings)
 
 [Site Tour](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Site-Tour)
+
+[Updating the ESRI JS API Bundle](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Updating-the-ESRI-JS-API-Bundle)
