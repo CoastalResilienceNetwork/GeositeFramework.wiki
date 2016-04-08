@@ -85,7 +85,7 @@ Plugins must provide their own translations. As an example, we have supplied the
 }
 ```
 
-When the app starts, we go through each plugin's and add them to a master list. Finally, we add the core translations. In case of collisions, later additions will overwrite earlier ones. This ensures that no one plugin's translation can override the presentation of the entire app.
+When the app starts, we go through each plugin's locale files and add them to a master list. Finally, we add the core translations. In case of collisions, later additions will overwrite earlier ones. This ensures that no one plugin's translation can override the presentation of the entire app.
 
 The combined files are stored in memory at app start, similar to how region information is stored, and requested by the front end when the application loads from `App.js`.  Since the translations are cached, making edits to plugin or core translation files while the server is running won't result in the new values being providied to the app.  The IIS App Pool or Website will need to be restarted in order for the new translations to be read and included.
 
