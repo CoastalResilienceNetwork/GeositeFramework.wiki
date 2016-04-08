@@ -117,6 +117,8 @@ var continueText = i18next.t("Continue");
 var continueButton = new Button({ text: continueText });
 ```
 
+##### Configuration Text
+Text that is provided directly from configuration is not usually tokenized for translation, because it can simply be translated in the source config.  This includes text for main.js and region.json for the region.  It's best to bring in plugin text from a configuration file as opposed to directly in the `main.js` source, so that each region can provide its own values per region.  [Example](https://github.com/CoastalResilienceNetwork/future_habitat/blob/0f663ba51406c3bffc2a66df5e5a7c9f85271309/main.js#L207).
 #### Best Practices
 * It's best to pull out all English Translations into an en.json locale file, which should make it easy for a translator to create alternate language versions of that file.
 * Use the full English phrase you want translatable as the key.  This helps in translating keys but also helps reduce possible collisions for generic keys like "helpText".
@@ -129,3 +131,4 @@ var continueButton = new Button({ text: continueText });
 * [Measure](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/develop/src/GeositeFramework/plugins/measure)
 * [Zoom To/Address Search](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/develop/src/GeositeFramework/plugins/zoom_to)
 * [Full Extent](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/develop/src/GeositeFramework/plugins/full_extent)
+* The entire GeositeFramework has also had all of its text translated
