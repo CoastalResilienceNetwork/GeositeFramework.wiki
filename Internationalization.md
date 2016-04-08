@@ -63,7 +63,7 @@ Translations for English are not technically necessary, since we fallback to the
 }
 ```
 
-The framework decides which locale file to use based on the `language` setting in `region.json`, as shown in this [example region](https://github.com/CoastalResilienceNetwork/nj-spanish-region/blob/development/region.json#L2).    
+The framework decides which locale file to use based on the `language` setting in `region.json`, as shown in this [example region](https://github.com/CoastalResilienceNetwork/nj-spanish-region/blob/development/region.json#L2).
 
 Plugins must provide their own translations. As an example, we have supplied them for the [Regional Planning](https://github.com/CoastalResilienceNetwork/regional-planning) plugin in its [locales/en.json](https://github.com/CoastalResilienceNetwork/regional-planning/tree/master/locales):
 
@@ -87,13 +87,13 @@ Plugins must provide their own translations. As an example, we have supplied the
 
 When the app starts, we go through each plugin's locale files and add them to a master list. Finally, we add the core translations. In case of collisions, later additions will overwrite earlier ones. This ensures that no one plugin's translation can override the presentation of the entire app.
 
-The combined files are stored in memory at app start, similar to how region information is stored, and requested by the front end when the application loads from `App.js`.  Since the translations are cached, making edits to plugin or core translation files while the server is running won't result in the new values being providied to the app.  The IIS App Pool or Website will need to be restarted in order for the new translations to be read and included.
+The combined files are stored in memory at app start, similar to how region information is stored, and requested by the front end when the application loads from `App.js`. Since the translations are cached, making edits to plugin or core translation files while the server is running won't result in the new values being providied to the app. The IIS App Pool or Website will need to be restarted in order for the new translations to be read and included.
 
 ## Plugin Developer Guide
-The best guide for translating text may be studying an existing plugin, like [Regional Planning](https://github.com/CoastalResilienceNetwork/regional-planning) that has had translation support implemented.  The following are basic steps that should allow a plugin developer to retrofit or design translation support in their code. 
+The best guide for translating text may be studying an existing plugin, like [Regional Planning](https://github.com/CoastalResilienceNetwork/regional-planning) that has had translation support implemented. The following are basic steps that should allow a plugin developer to retrofit or design translation support in their code. 
 
 #### Identify where text appears in your code 
-This may not be as simple as it appears.  Text can appear from a number of sources, such as:
+This may not be as simple as it appears. Text can appear from a number of sources, such as:
 * Static text directly in html
 * Static text included in rendered templates
 * Dynamically inserted text based on plugin workflow (new pages or tabs)
@@ -101,16 +101,16 @@ This may not be as simple as it appears.  Text can appear from a number of sourc
 * Text supplied from web services (ex: AGS REST Layers or metadata)
 * Text from plugin main.js or configuration
 
-It's important to find all the sources of text in your plugin and accommodate the translation process in different ways.  Any text you want translated will ultimately need to be replaced with a token (usually the actual English phrase) and have the translated text put as a value in the locale file described above.
+It's important to find all the sources of text in your plugin and accommodate the translation process in different ways. Any text you want translated will ultimately need to be replaced with a token (usually the actual English phrase) and have the translated text put as a value in the locale file described above.
 
 ##### Static Text
 This is the most straightforward text to translate. The framework will replace tokens with the selected locale values when the plugin is first rendered. Include the `i18n` class and data attribute as described above for any initial static text to be translated. [Example](https://github.com/CoastalResilienceNetwork/regional-planning/blob/241e32795e889b356daf1fe83ed06a90e4c8139b/templates.html#L6).
 
 ##### Templated & Inserted Text
-When text is generated from a template or inserted into the DOM, you can also use the same approach as static text.  The difference is that because the plugin JS code is choosing when to insert/update the text in the DOM, the framework is unable to know that the translations should be updated.  You must write code which does this after the DOM is updated.  It's good practice to scope your jQuery selector as close to the updated text as possible so that the fewest number of translations that need to be made are captured [Example](https://github.com/CoastalResilienceNetwork/regional-planning/blob/b46801d8511ad9b0d0ac598b14298da2249232d1/draw_report/main.js#L363-L365). 
+When text is generated from a template or inserted into the DOM, you can also use the same approach as static text. The difference is that because the plugin JS code is choosing when to insert/update the text in the DOM, the framework is unable to know that the translations should be updated. You must write code which does this after the DOM is updated. It's good practice to scope your jQuery selector as close to the updated text as possible so that the fewest number of translations that need to be made are captured [Example](https://github.com/CoastalResilienceNetwork/regional-planning/blob/b46801d8511ad9b0d0ac598b14298da2249232d1/draw_report/main.js#L363-L365). 
  
 ##### Assigning Text from JS
-Sometimes certain libraries have elements that require assigning text through code, but without access to the DOM to add the appropriate class and data attribute.  In this case, you can programatically get the lookup value for a text key in JS.  Example:
+Sometimes certain libraries have elements that require assigning text through code, but without access to the DOM to add the appropriate class and data attribute. In this case, you can programatically get the lookup value for a text key in JS. Example:
 
 ```javascript
 var continueText = i18next.t("Continue");
@@ -118,10 +118,10 @@ var continueButton = new Button({ text: continueText });
 ```
 
 ##### Configuration Text
-Text that is provided directly from configuration is not usually tokenized for translation, because it can simply be translated in the source config.  This includes text for main.js and region.json for the region.  It's best to bring in plugin text from a configuration file as opposed to directly in the `main.js` source, so that each region can provide its own values per region.  [Example](https://github.com/CoastalResilienceNetwork/future_habitat/blob/0f663ba51406c3bffc2a66df5e5a7c9f85271309/main.js#L207).
+Text that is provided directly from configuration is not usually tokenized for translation, because it can simply be translated in the source config. This includes text for main.js and region.json for the region. It's best to bring in plugin text from a configuration file as opposed to directly in the `main.js` source, so that each region can provide its own values per region. [Example](https://github.com/CoastalResilienceNetwork/future_habitat/blob/0f663ba51406c3bffc2a66df5e5a7c9f85271309/main.js#L207).
 #### Best Practices
 * It's best to pull out all English Translations into an en.json locale file, which should make it easy for a translator to create alternate language versions of that file.
-* Use the full English phrase you want translatable as the key.  This helps in translating keys but also helps reduce possible collisions for generic keys like "helpText".
+* Use the full English phrase you want translatable as the key. This helps in translating keys but also helps reduce possible collisions for generic keys like "helpText".
 * Include text values in the normal HTML elements, this ensures that there will still be text in place even if javascript is disabled.
 * Don't overlook other text attributes on HTML elements like `title` and `placeholder`, which can be translated using the `[attribute]` syntax described above.
 
