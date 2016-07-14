@@ -9,8 +9,7 @@ eventCategory:'NJ Restoration Explorer’,
 eventAction: 'municipal click’, eventLabel: v
 +
 ' County -
-'
-+ m
+' + m
 });
 
 Explanation of code above:
