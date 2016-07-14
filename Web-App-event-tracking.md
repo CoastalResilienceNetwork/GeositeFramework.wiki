@@ -4,10 +4,9 @@ https://developers.google.com/analytics/devguides/collection/analyticsjs/events#
 Example code from Restoration Explorer app:
 ga('send',
 'event',
- {
+{
 eventCategory:'NJ Restoration Explorer’, 
-eventAction: 'municipal click’, 
-eventLabel: v
+eventAction: 'municipal click’, eventLabel: v
 +
 ' County -
 '
