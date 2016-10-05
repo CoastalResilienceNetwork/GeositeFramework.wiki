@@ -1,5 +1,3 @@
-### Legend
-
 ## Legend types
 
 The framework supports three different layer legend types. To specify the legend type for a layer, add the layer to the `layers` array of the `legend` property in `region.json`
