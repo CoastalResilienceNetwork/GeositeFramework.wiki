@@ -5,6 +5,28 @@ Contains settings which personalize a "Geosite Framework" instance for a particu
 The best source of information on settings available in region.json is to look at the reference implementation 
 [region.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/region.json) and the corresponding [regionSchema.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/App_Data/regionSchema.json) file which describes allowable attributes and their types.
 
+### titleMain
+An object containing `'text'` and `'url'` keys whose values are strings used to configure the site's main header and link.
+
+Example:
+```javascript
+"titleMain": {
+    "text": "Geosite Framework Sample",
+    "url": "http://azavea.com"
+}
+```
+
+### titleDetail
+An object containing `'text'` and `'url'` keys whose values are strings used to configure the site's region header and link.
+
+Example:
+```javascript
+"titleDetail": {
+    "text": "Sample Region",
+    "url": "http://azavea.com"
+}
+```
+
 #### headerLinks
 An array of links to display on the top bar of the site.  Links are defined with "text" and "url" attributes.  They can also contain `"popup": true` which will open a model dialog with the contents of `url` embedded in an iframe.  Can be a relative or absolute URL.  A special header link is available to engage the site's tour feature, just add: `{ "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}` to the link array.
 
