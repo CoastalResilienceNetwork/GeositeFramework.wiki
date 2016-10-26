@@ -27,6 +27,27 @@ To convert a menu item into a dropdown menu, add an array of links to an `item` 
           ]
         },
 ```
+
+#### regionLinks
+An array of outbound links to other regional GeositeFramework deployments, displayed in a Regions dropdown menu displayed on the top bar of the site. Links are defined with "text" and "url" attributes. The URL should be absolute, and the link will open in a new window.
+
+Example:
+```javascript
+"regionLinks": [
+        { "text": "California", "url": "http://maps.coastalresilience.org/california/" },
+        { "text": "Connecticut", "url": "http://maps.coastalresilience.org/connecticut" },
+        { "text": "Global", "url": "http://maps.coastalresilience.org/global/" },
+        { "text": "Grenada, St. Vincent & the Grenadines", "url": "http://maps.coastalresilience.org/gsvg/" },
+        { "text": "MesoAmerican Reef", "url": "http://maps.coastalresilience.org/mar/" },
+        { "text": "New York", "url": "http://maps.coastalresilience.org/newyork" },
+        { "text": "New Jersey", "url": "http://maps.coastalresilience.org/newjersey" },
+        { "text": "Southeast Florida", "url": "http://maps.coastalresilience.org/seflorida/" },
+        { "text": "United States", "url": "http://maps.coastalresilience.org/unitedstates/" },
+        { "text": "U.S. Virgin Islands", "url": "http://maps.coastalresilience.org/usvi/" },
+        { "text": "Washington", "url": "http://maps.coastalresilience.org/pugetsound" }
+    ],
+```
+
 #### googleAnalyticsPropertyId
 string such as "UA-11110260-0" for the google Analytics property ID that this application is tracked by.
 
