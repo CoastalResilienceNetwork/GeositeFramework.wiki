@@ -5,7 +5,7 @@ Contains settings which personalize a "Geosite Framework" instance for a particu
 The best source of information on settings available in region.json is to look at the reference implementation 
 [region.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/region.json) and the corresponding [regionSchema.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/master/src/GeositeFramework/App_Data/regionSchema.json) file which describes allowable attributes and their types.
 
-### titleMain
+#### titleMain
 An object containing `'text'` and `'url'` keys whose values are strings used to configure the site's main header and link.
 
 Example:
@@ -16,7 +16,7 @@ Example:
 }
 ```
 
-### titleDetail
+#### titleDetail
 An object containing `'text'` and `'url'` keys whose values are strings used to configure the site's region header and link.
 
 Example:
