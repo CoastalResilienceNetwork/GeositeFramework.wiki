@@ -121,7 +121,8 @@ Example:
 ```javascript
     "colors": {
         "primary": "#26648E",
-        "secondary": "#26648E"
+        "secondary": "#26648E",
+        "tertiary": "#333333" // sidebar
     }
 ````
 
