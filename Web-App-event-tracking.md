@@ -2,12 +2,12 @@ Google Analytics Event Tracking Guide:
 https://developers.google.com/analytics/devguides/collection/analyticsjs/events#event_fields
 
 Example code from Restoration Explorer app:
-```js
+```
 ga('send',
 'event',
 {
-eventCategory:'NJ Restoration Explorer’, 
-eventAction: 'municipal click’, eventLabel: v
+  eventCategory: 'NJ Restoration Explorer', 
+  eventAction: 'municipal click', eventLabel: v
 +
 ' County -
 ' + m
