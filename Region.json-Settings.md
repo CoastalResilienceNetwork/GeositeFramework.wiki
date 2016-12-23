@@ -163,7 +163,7 @@ Example:
 The framework will not interpret map mouse clicks as a request to identify features from layers currently loaded to the map.  Adding `identifyEnabled: true` will restore this functionality to the instance.
 
 #### launchpad
-Extensive configuration is available for the launchpad "Get Started" app.  Documentation can be referenced [here](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Launchpad)
+Extensive configuration is available for the launchpad "Get Started" app.  Documentation can be referenced [here](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Launchpad-(Get-Started))
 
 #### legend
 The framework legend can be customized and has documentation [here](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Legend) 
