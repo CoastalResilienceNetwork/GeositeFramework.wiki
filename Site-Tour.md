@@ -1,4 +1,4 @@
-The Site Tour is configured in html and directly references elements on the page.  You can modify the text by editing the file /Views/Shared/TourInfo.cshtml in the root app directory.
+The Site Tour is configured in html and directly references elements on the page.  You can modify the text by editing the file `/Views/Shared/TourInfo.cshtml` in the root app directory.  This is often achieved by including a custom TourInfo.cshtml file in the `Views/Shared/` directory of a region repo, which will overwrite the file included in the framework by default.
 
 the `<li data-tourtarget>` attribute specifies which element to associate the text defined in the following `<div>`.  
 
