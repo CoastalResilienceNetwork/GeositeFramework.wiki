@@ -4,9 +4,9 @@ Plugins can implement a number of properties and functions to configure how the 
 
 **fullName**: The text that will appear when hovering over the plugin icon
 
-**hasHelp**: (optional) `true` or `false`, does the app provide in-app help?  If so, the framework will add a help icon to the app container.
+**hasHelp**: (optional) `true` or `false`, does the app provide in-app help?  If so, the framework will add a help icon to the app container.  See [In App Help](#In App Help)
 
-**allowIdentifyWhenActive**: true|false, Should the framework call an `identify()` function on the plugin to get info back for a map click?
+**allowIdentifyWhenActive**: `true|false`, Should the framework call an `identify()` function on the plugin to get info back for a map click?
 
 **size**: (optional) `'small'`, `'large'`, or `'custom'`, a string which specifies the width of the plugin. If the `size` property is not provided, plugin will default to `'small'`. If `'custom'` is provided, the plugin should specify a `width` property.
 
@@ -15,11 +15,11 @@ Plugins can implement a number of properties and functions to configure how the 
 #### Duplicating an existing plugin
 Plugins can duplicate other plugins without having to copy the source code to new directories.  The example ["custom_layer_selector"](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/custom_layer_selector) plugin shows how to configure a new plugin that uses the existing layer selector plugin, but with a new name, settings and icon.
 
-#### Splash Screen
-In app help can be initiated at start up.  The `activate` method will provide a boolean argument `showHelpOnStart` which can tell the app whether the user has asked to supress the help feature or not, on startup.  An example can be found in [identify point](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/identify_point) example plugin
-
-#### Hide help on start
-A method on the `app` object, `supressHelpOnStartup(bool)` can be called in response to the in-app help wanting to suppress the display of help on startup.  This affects the value of the `showHelp` argument in the `activate` method.
+#### In App Help
+If `hasHelp` is is set to `true` and the framework has displayed the help button the toolbar, it will invoke a the `showHelp` method on the plugin.  The plugin is then responsible for arranging its UI to provide the help appropriate for that app.  See an example implementation [Sample Identify Point plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/prototype/src/GeositeFramework/sample_plugins/identify_point/)
+ 
+#### Show or Hide help on start
+A method on the `app` object, `supressHelpOnStartup(bool)` can be called in response to the in-app help wanting to suppress the display of help on startup.  This affects the value of the `showHelp` argument given to the `activate` method.  Each time the `activate` method is called, you can check `showHelp` to see if the plugin should show the help screen.  See an example implementation [Sample Identify Point plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/prototype/src/GeositeFramework/sample_plugins/identify_point/)
 
 #### Export Text
 Plugins can use two export as text options from the ``app`` object that is passed in during initialization.
