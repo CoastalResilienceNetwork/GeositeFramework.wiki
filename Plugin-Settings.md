@@ -10,7 +10,7 @@ Plugins can implement a number of properties and functions to configure how the 
 
 **size**: (optional) `'small'`, `'large'`, or `'custom'`, a string which specifies the width of the plugin. If the `size` property is not provided, plugin will default to `'small'`. If `'custom'` is provided, the plugin should specify a `width` property.
 
-**width**: (optional, used for plugins with size of `'custom'`) number in pixels for the width of a plugin with a `custom` size. Ignored if `size` is set to `'small'` or `'large'`.
+**width**: (optional, used for plugins with size of `'custom'`) number in pixels for the width of a plugin with a `custom` size. Ignored if `size` is set to `'small'` or `'large'`.  This can be be changed dynamically when then app is executing by calling the `app.resize.setWidth(newSize)` method.  It takes the string `'small'` or `'large'` or in integer supplied width, which implies `'custom'`.
 
 #### Duplicating an existing plugin
 Plugins can duplicate other plugins without having to copy the source code to new directories.  The example ["custom_layer_selector"](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/master/src/GeositeFramework/sample_plugins/custom_layer_selector) plugin shows how to configure a new plugin that uses the existing layer selector plugin, but with a new name, settings and icon.
