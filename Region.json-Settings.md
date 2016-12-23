@@ -28,33 +28,21 @@ Example:
 ```
 
 #### headerLinks
-An array of links to display on the top bar of the site.  Links are defined with "text" and "url" attributes.  They can also contain `"popup": true` which will open a model dialog with the contents of `url` embedded in an iframe.  Can be a relative or absolute URL.  A special header link is available to engage the site's tour feature, just add: `{ "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}` to the link array.
+An array of links to display in an overflow dropdown menu in the upper left corner of the site, near the `titleMain` output.  Links are defined with `text` and `url` attributes.
 
 Example:
-```javascript
+```js
 "headerLinks": [
-        { "text": "Azavea", "popup": true, "url": "http://www.azavea.com/" },
-        { "text": "GIS", "url": "http://en.wikipedia.org/wiki/Geographic_information_system" },
-        { "text": "Tour", "url": "javascript:;", "elementId": "help-overlay-start"}
+        { "text": "Azavea", "url": "http://www.azavea.com/" },
+        { "text": "GIS", "url": "http://en.wikipedia.org/wiki/Geographic_information_system" }
     ]
 ```
 
-To convert a menu item into a dropdown menu, add an array of links to an `item` attribute:
-
-```javascript
-    "headerLinks": [
-        { "text": "Azavea", "url": "#", "items": [
-           { "text": "Azavea", "url": "http://www.azavea.com/" },
-           { "text": "GIS", "popup": true, "url": "http://gis.com" }
-          ]
-        },
-```
-
 #### regionLinks
-An array of outbound links to other regional GeositeFramework deployments, displayed in a Regions dropdown menu displayed on the top bar of the site. Links are defined with "text" and "url" attributes. The URL should be absolute, and the link will open in a new window.
+An array of outbound links to other regional GeositeFramework deployments, displayed in a Regions dropdown menu displayed on the top bar of the site. Links are defined with `text` and `url` attributes. The URL should be absolute, and the link will open in a new window.
 
 Example:
-```javascript
+```json
 "regionLinks": [
         { "text": "California", "url": "http://maps.coastalresilience.org/california/" },
         { "text": "Connecticut", "url": "http://maps.coastalresilience.org/connecticut" },
@@ -73,7 +61,7 @@ Example:
 #### googleAnalyticsPropertyId
 string such as "UA-11110260-0" for the google Analytics property ID that this application is tracked by.
 
-```javascript
+```json
 "googleAnalyticsPropertyId": "UA-11110260-0"
 ```
 #### googleUrlShortenerApiKey
@@ -95,34 +83,71 @@ In region.json, you have to enter is like this:
 
 `"googleUrlShortenerApiKey": "[your API Key]",`
 
+#### initialExtent
+The coordinates for the map extent when the regoin site loads initially
+
+Example:
+```json
+    "initialExtent": [
+        -74.45,
+        40.41,
+        -71.7,
+        41.27
+    ],
+```
+
+#### basemaps
+List of ESRI basemaps to include in the base map selector control
+
+Example:
+```json
+    "basemaps": [
+        { "name": "Topographic"        , "url": "http://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer" },
+        { "name": "National Geographic", "url": "http://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer" },
+        { "name": "Ocean"              , "url": "http://server.arcgisonline.com/ArcGIS/rest/services/Ocean_Basemap/MapServer" },
+    ],
+```
+
 #### pluginFolders
-array of strings which list folders that include plugins to load for this application.  Folders are relative to app root.
+An array of strings which list folders that include plugins to load for this application.  Folders are relative to app root.
 
 Example: 
 ```javascript
 "pluginFolders": ["plugins", "otherPluginFolder"]
 ```
 
-#### export
-see [Export Options](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Export-Options) for detailed export options.
+#### pluginOrder
+You can specify the order in which plugins appear in the sidebar by including their folder name in an ordered list. This list is optional and plugins added to the `pluginFolders` will still show up in the sidebar.
 
-Example 
-```javascript
-"export": {
-        "printServerUrl": http://lr13:6080/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task",
-        "customPrintTemplatePrefix": "Letter ANSI A GeositeFramework"
-    }
+Example:
+```json
+ "pluginOrder": [
+	"launchpad",
+	"regional-planning",
+	"community_planning",
+	"flood_slr",
+ ]
 ```
 
+#### print
+Special styling is loaded to the framework to allow the browser print feature to work reasonably well with the map and legend layout.  This feature is always enabled, but takes a configuration option to include a logo in the printed page.
+
+Example:
+```json
+    "print": {
+	"headerLogoPath": "http://maps.coastalresilience.org/network/img/TNCLogoPrimary_RGB2.jpg"
+    }
+```
 #### colors
 Defines the color scheme that the app will utilize in its user interface.
 
 Example:
 ```javascript
     "colors": {
-        "primary": "#26648E",
-        "secondary": "#26648E",
-        "tertiary": "#333333" // sidebar
+        "primary": "#26648E",   // Main header of site and popups
+        "secondary": "#26648E", // Active app sidebar and overflow menu
+        "tertiary": "#333333",  // Sidebar background
+        "active": "#3b91be"     // Open app sidebar color
     }
 ````
 
@@ -130,9 +155,12 @@ Example:
 A global setting for the framework "Identify" features.  All identify results for any layer will have the attributes with the given names removed from the ID popup.
 
 Example:
-```javascript
+```js
 "identifyBlacklist": ["OBJECTID", "OBJECTID_1"]
 ```
 
 #### identifyEnabled (`false` by default)
 The framework will not interpret map mouse clicks as a request to identify features from layers currently loaded to the map.  Adding `identifyEnabled: true` will restore this functionality to the instance.
+
+#### launchpad
+Extensive configuration is available for the launchpad "Get Started" app.  Documentation can be referenced [here](TBD)
