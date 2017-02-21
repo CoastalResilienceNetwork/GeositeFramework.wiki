@@ -65,7 +65,7 @@ If you want to lock the user into a particular print orientation (landscape or p
 A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
 
 #### Displaying a modal image on clicking a thumbnail
-To use an modal image viewer to display a full-sized image from a thumbnail, you can use a `TINY.box` modal already available in the framework. The [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js) has a sample implementation.
+To display a full-sized image modal on clicking a thumbnail, you can use a `TINY.box` modal already available in the framework. The [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js) has a sample implementation.
 
 First create a [clickable thumbnail in the plugin's initialize function](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L29):
 
