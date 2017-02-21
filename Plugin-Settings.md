@@ -64,5 +64,38 @@ If you want to lock the user into a particular print orientation (landscape or p
 ##### Controlling when the print button is displayed
 A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
 
-##### Sample implementation
+#### Displaying a modal image on clicking a thumbnail
+To use an modal image viewer to display a full-sized image from a thumbnail, you can use a `TINY.box` modal already available in the framework. The [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js) has a sample implementation.
+
+First create a [clickable thumbnail in the plugin's initialize function](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L29):
+
+```js
+$(this.container)
+    .append('<p>Click the thumbnail to see a sample modal image popup</p>')
+    .append('<img src="sample_plugins/identify_point/FutureHabitat_c.jpg"' +
+            'id="sample-plugin-thumbnail" style="cursor: pointer" width="300" height="195" />');
+```
+
+Next add an [event listener to call a function to render the modal on click](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L70):
+
+```js
+$(this.container).find('#sample-plugin-thumbnail').on('click', function() {
+    var modalImageSource = 'sample_plugins/identify_point/FutureHabitat_c.jpg';
+    self.renderSampleImageModal(modalImageSource);
+});
+```
+
+Last create a [render function to display the modal using TINY.box](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L120):
+
+```js
+renderSampleImageModal: function(imageSourcePath) {
+    TINY.box.show({
+        animate: false,
+        html: '<img src="' + imageSourcePath + '"/>',
+        fixed: true,
+    });
+}
+```
+
+#### Sample implementation
 A sample implementation can be found in the [Identify Point sample plugin](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js#L35-L44).
