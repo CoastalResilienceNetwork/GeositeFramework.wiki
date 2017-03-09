@@ -24,7 +24,7 @@ Usage of styleguide components when building CR apps is highly encouraged in ord
 - Avoid using the reserved class names
 
 ###Example Application
-An application using the styleguide components can be viewed at: dev.maps.protectingwater.org
+An application using the styleguide components can be viewed at: <http://dev.maps.protectingwater.org>
 
 
 
