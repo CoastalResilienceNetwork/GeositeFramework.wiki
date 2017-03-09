@@ -4,6 +4,7 @@ The Coastal Resilience styleguide arose out of a desire to align the look and fe
 
 ###"In-Context/Framework" Styleguide
 http://coastalresiliencenetwork.github.io/GeositeFramework/
+
 This page shows the styleguide components in the context of the framework, which enables developers to visualize what the component will look like in their apps. HTML for each component can be accessed by inspecting the element in the browser. This resource is helpful for:
 - Browsing for nice-looking components to use in your app
 - Evaluating component design in the context of the framework
@@ -12,6 +13,7 @@ Inspect the element markup and the associated classes to style your own elements
 
 ###"Code-snippet" Styleguide
 http://coastalresiliencenetwork.github.io/GeositeFramework/snippet_index.html
+
 This page contains a list of CR components. HTML and CSS are shown and can be easily copied, ready to "drop into" an app. The "Class names and custom styles" and "Reserved class names" sections contain guidelines for implementing your own styles without conflicting with the framework. 
 
 ###Usage & Best Practices
