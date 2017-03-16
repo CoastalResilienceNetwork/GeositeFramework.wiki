@@ -1,5 +1,11 @@
 A few updates are required to build a region against the [GeositeFramework's ArcGIS JavaScript API 4.x Pilot branch](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/js-api-4x-pilot).
 
+#### Plugins
+
+Version 4 of the ArcGIS JS API includes significant breaking API changes from the Version 3. Due to these breaking changes, plugins which use ArcGIS API methods removed in 4.x are incompatible with the pilot branch, and must be updated in order to work.
+
+The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html).
+
 #### Vector Tile Basemap Shortcodes
 
 In addition to configuring basemaps from MapServer URLs, the pilot branch supports using shortcodes for several ArcGIS vector basemaps. To use them update the `basemaps` array in `region.json` to add the vector basemaps with a shortcode in place of the URL.
