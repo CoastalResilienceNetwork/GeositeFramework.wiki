@@ -28,6 +28,14 @@ You can also include both basemaps with MapServer URLs and basemaps with shortco
 
 #### Enabling dynamic layers for regional planning
 
+To enable per-layer opacity settings on AGS layers used in the `regional-planning` plugin, the MapServer must be configured to set "Supports Dynamic Layers" to `true`. This option is available on ArcGIS Server 10.1 or greater.
+
+"Supports Dynamic Map Layers" can be set on the "Manage Services" screen of ArcGIS Server Manager. From that screen:
+
+* select the "Capabilities" tab
+* find the "Dynamic Workspaces" header 
+* select the option to "Allow per request modification of layer order and symbology."
+
 #### Build instructions
 
 #### Sample pilot region
