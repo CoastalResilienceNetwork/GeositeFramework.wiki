@@ -8,15 +8,15 @@ Version 4 of the ArcGIS JS API includes significant breaking changes from the Ve
 
 Plugins which use ArcGIS API methods renamed or removed in 4.x are incompatible with the pilot branch and must be updated in order to work. The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html) and also offers a [Functionality matrix comparing modules in Version 3 and Version 4 side-by-side](https://developers.arcgis.com/javascript/latest/guide/functionality-matrix/index.html).
 
-#### Enabling Dynamic Layers for Regional Planning
+#### Dynamic Map Layer Support for Regional Planning
 
-To enable per-layer opacity settings on AGS layers used in the `regional-planning` plugin, the MapServer must be configured to set "Supports Dynamic Layers" to `true`. This option is available on ArcGIS Server 10.1 or greater.
+To enable per-layer opacity settings on map layers used in the `regional-planning` plugin, the AGS service must be configured to turn on the "Supports Dynamic Layers" option for the service. (This option is available on ArcGIS Server 10.1 or greater.)
 
-"Supports Dynamic Map Layers" can be set on the "Manage Services" screen of ArcGIS Server Manager. From that screen:
+"Supports Dynamic Map Layers" can be enabled on map service's "Manage Services" screen of ArcGIS Server Manager. From that screen:
 
 * select the "Capabilities" tab
 * find the "Dynamic Workspaces" header 
-* select the option to "Allow per request modification of layer order and symbology."
+* select the option to "Allow per request modification of layer order and symbology"
 
 #### Using Vector Tile Basemap Shortcodes
 
