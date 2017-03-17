@@ -38,7 +38,7 @@ To enable per-layer opacity settings on AGS layers used in the `regional-plannin
 
 #### Build instructions
 
-To build a region from this pilot branch using the [GeositeFramework build tool](https://github.com/CoastalResilienceNetwork/geosite-framework-build), run the build script using the `--framework-branch js-api-4x-pilot` argument. To build the [pilot branch of the Puget Sound region](https://github.com/CoastalResilienceNetwork/pugetsound-region/tree/js-api-4x-pilot), for instance, run
+To build a region from this pilot branch using the [GeositeFramework build tool](https://github.com/CoastalResilienceNetwork/geosite-framework-build), run the build script using the `--framework-branch=js-api-4x-pilot` argument. To build the [pilot branch of the Puget Sound region](https://github.com/CoastalResilienceNetwork/pugetsound-region/tree/js-api-4x-pilot), for instance, run
 
 ```sh
 python build.py pugetsound-region --framework-branch=js-api-4x-pilot --region-branch=js-api-4x-pilot
