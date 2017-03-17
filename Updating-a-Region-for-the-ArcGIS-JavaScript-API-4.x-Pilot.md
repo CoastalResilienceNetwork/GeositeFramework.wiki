@@ -8,6 +8,16 @@ Version 4 of the ArcGIS JS API includes significant breaking API changes from th
 
 The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html).
 
+#### Enabling Dynamic Layers for Regional Planning
+
+To enable per-layer opacity settings on AGS layers used in the `regional-planning` plugin, the MapServer must be configured to set "Supports Dynamic Layers" to `true`. This option is available on ArcGIS Server 10.1 or greater.
+
+"Supports Dynamic Map Layers" can be set on the "Manage Services" screen of ArcGIS Server Manager. From that screen:
+
+* select the "Capabilities" tab
+* find the "Dynamic Workspaces" header 
+* select the option to "Allow per request modification of layer order and symbology."
+
 #### Using Vector Tile Basemap Shortcodes
 
 In addition to configuring basemaps from MapServer URLs, the pilot branch supports using shortcodes for several ArcGIS vector basemaps. To use them update the `basemaps` array in `region.json` to add the vector basemaps with a shortcode in place of the URL.
@@ -27,16 +37,6 @@ Valid vector basemap options are:
 ```
 
 You can also include both basemaps with MapServer URLs and basemaps with shortcodes in the `basemaps` configuration, as was done in the [Puget Sound region pilot demo](https://github.com/CoastalResilienceNetwork/pugetsound-region/blob/js-api-4x-pilot/region.json#L33)
-
-#### Enabling Dynamic Layers for Regional Planning
-
-To enable per-layer opacity settings on AGS layers used in the `regional-planning` plugin, the MapServer must be configured to set "Supports Dynamic Layers" to `true`. This option is available on ArcGIS Server 10.1 or greater.
-
-"Supports Dynamic Map Layers" can be set on the "Manage Services" screen of ArcGIS Server Manager. From that screen:
-
-* select the "Capabilities" tab
-* find the "Dynamic Workspaces" header 
-* select the option to "Allow per request modification of layer order and symbology."
 
 #### Building a Pilot Region
 
