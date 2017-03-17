@@ -2,13 +2,13 @@ The [GeositeFramework's ArcGIS JavaScript API 4.x Pilot branch](https://github.c
 
 Here's a summary of the changes required to build a region against the GeositeFramework pilot branch:
 
-#### Plugins
+#### Updating Plugins
 
 Version 4 of the ArcGIS JS API includes significant breaking API changes from the Version 3. Due to these breaking changes, plugins which use ArcGIS API methods removed in 4.x are incompatible with the pilot branch, and must be updated in order to work.
 
 The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html).
 
-#### Vector Tile Basemap Shortcodes
+#### Using Vector Tile Basemap Shortcodes
 
 In addition to configuring basemaps from MapServer URLs, the pilot branch supports using shortcodes for several ArcGIS vector basemaps. To use them update the `basemaps` array in `region.json` to add the vector basemaps with a shortcode in place of the URL.
 
@@ -28,7 +28,7 @@ Valid vector basemap options are:
 
 You can also include both basemaps with MapServer URLs and basemaps with shortcodes in the `basemaps` configuration, as was done in the [Puget Sound region pilot demo](https://github.com/CoastalResilienceNetwork/pugetsound-region/blob/js-api-4x-pilot/region.json#L33)
 
-#### Enabling dynamic layers for regional planning
+#### Enabling Dynamic Layers for Regional Planning
 
 To enable per-layer opacity settings on AGS layers used in the `regional-planning` plugin, the MapServer must be configured to set "Supports Dynamic Layers" to `true`. This option is available on ArcGIS Server 10.1 or greater.
 
@@ -38,7 +38,7 @@ To enable per-layer opacity settings on AGS layers used in the `regional-plannin
 * find the "Dynamic Workspaces" header 
 * select the option to "Allow per request modification of layer order and symbology."
 
-#### Build instructions
+#### Building a Pilot Region
 
 To build a region from this pilot branch using the [GeositeFramework build tool](https://github.com/CoastalResilienceNetwork/geosite-framework-build), run the build script using the `--framework-branch=js-api-4x-pilot` argument. To build the [pilot branch of the Puget Sound region](https://github.com/CoastalResilienceNetwork/pugetsound-region/tree/js-api-4x-pilot), for instance, run
 
@@ -46,5 +46,5 @@ To build a region from this pilot branch using the [GeositeFramework build tool]
 python build.py pugetsound-region --framework-branch=js-api-4x-pilot --region-branch=js-api-4x-pilot
 ```
 
-#### Sample pilot region
+#### Sample Pilot Region
 You can see a sample pilot region build on the `js-api-4x-pilot` branch of the [Puget Sound region repository](https://github.com/CoastalResilienceNetwork/pugetsound-region/tree/js-api-4x-pilot).
