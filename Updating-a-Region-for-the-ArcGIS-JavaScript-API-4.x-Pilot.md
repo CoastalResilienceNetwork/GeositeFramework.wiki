@@ -1,4 +1,6 @@
-A few updates are required to build a region against the [GeositeFramework's ArcGIS JavaScript API 4.x Pilot branch](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/js-api-4x-pilot).
+The [GeositeFramework's ArcGIS JavaScript API 4.x Pilot branch](https://github.com/CoastalResilienceNetwork/GeositeFramework/tree/js-api-4x-pilot) includes some updates to make the framework compatible with [Version 4 of the ArcGIS JavaScript API](https://developers.arcgis.com/javascript/). The new ArcGIS JS API supports for 3D maps; it also adjusts the names of some widgets and deprecates a few features previously supported in Version 3. You can find [Version 4's documentation on the ArcGIS Developers' site](https://developers.arcgis.com/javascript/latest/guide/index.html).
+
+Here's a summary of the changes required to build a region against the GeositeFramework pilot branch:
 
 #### Plugins
 
