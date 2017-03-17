@@ -18,9 +18,9 @@ To enable per-layer opacity settings on map layers used in the `regional-plannin
 * find the "Dynamic Workspaces" header 
 * select the option to "Allow per request modification of layer order and symbology"
 
-#### Using Vector Tile Basemap Shortcodes
+#### Shortcodes for Vector Tile Basemaps
 
-In addition to configuring basemaps from MapServer URLs, the pilot branch supports using shortcodes for several ArcGIS vector basemaps. To use them update the `basemaps` array in `region.json` to add the vector basemaps with a shortcode in place of the URL.
+In addition to configuring basemaps from MapServer URLs, the pilot branch supports using shortcodes for several ArcGIS vector basemaps. To use them update the `basemaps` array in `region.json` and add the vector basemaps with a shortcode as the value for the `"url"` key.
 
 Valid vector basemap options are:
 
