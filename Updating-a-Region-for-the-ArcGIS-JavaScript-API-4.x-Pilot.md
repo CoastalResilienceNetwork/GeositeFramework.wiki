@@ -2,11 +2,11 @@ The [GeositeFramework's ArcGIS JavaScript API 4.x Pilot branch](https://github.c
 
 Here's a summary of the changes required to build a region against the GeositeFramework pilot branch:
 
-#### Updating Plugins
+#### Plugin Updates
 
-Version 4 of the ArcGIS JS API includes significant breaking API changes from the Version 3. Due to these breaking changes, plugins which use ArcGIS API methods removed in 4.x are incompatible with the pilot branch, and must be updated in order to work.
+Version 4 of the ArcGIS JS API includes significant breaking changes from the Version 3, including both updates to module names and deprecation of support for some Version 3 features.
 
-The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html).
+Plugins which use ArcGIS API methods renamed or removed in 4.x are incompatible with the pilot branch and must be updated in order to work. The ArcGIS JS API documentation [summarizes API differences and outlines the migration path from Version 3 to Version 4 here](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html) and also offers a [Functionality matrix comparing modules in Version 3 and Version 4 side-by-side](https://developers.arcgis.com/javascript/latest/guide/functionality-matrix/index.html).
 
 #### Enabling Dynamic Layers for Regional Planning
 
