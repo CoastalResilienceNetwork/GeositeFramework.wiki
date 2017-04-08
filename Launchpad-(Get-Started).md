@@ -16,7 +16,7 @@ The launchpad can be configured in two ways in the region.json, which can also b
     * `link`: A URL that will be loaded when clicking on the logo
     * `title`: Text to be displayed as a tooltip on the logo when hovering
 
-Alternatively, you can add a key `html: true`, which will supersede any values in the `title` and `description` fields.  Instead, it will load up HTML content from the local path `Views/Shared/CustomLaunchPadContent.cshtml`.  Simply add a file in that directory of your region repo, and set `html: true` in the config and it will be loaded.  This can be coupled with `plugins`, `scenarios` and `parnters` as well.
+Alternatively, you can add a key `html: true`, which will supersede any values in the `title` and `description` fields.  Instead, it will load up HTML content from the local path `Views/Shared/CustomLaunchPadContent.cshtml`.  Simply add a file in that directory of your region repo, and set `html: true` in the config and it will be loaded.  This can be coupled with `plugins`, `scenarios` and `partners` as well.
 
 For truly custom launchpad implementations, simple remove the `launchpad` key from the configuration and implement a custom app to replace it.
 
