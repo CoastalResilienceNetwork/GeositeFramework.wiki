@@ -2,6 +2,8 @@
 
 Single plugin mode (also known as “super web app” mode) is a version of the framework in which only one plugin is available. This plugin will function as a standalone web app within a framework instance adapted specifically for this use case.
 
+### Configuration
+
 This mode is activated by adding configuration to the [region.json](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Region.json-Settings) file.
 
 A sample configuration looks like this:
