@@ -4,7 +4,7 @@
 
 Single plugin mode (also known as “super web app” mode) is a version of the framework in which only one plugin is available. This plugin will function as a standalone web app within a framework instance adapted specifically for this use case.
 
-![image](https://user-images.githubusercontent.com/1042475/30221606-e2818322-9491-11e7-9987-d4892aa99827.png)
+![image](https://user-images.githubusercontent.com/1042475/30707863-d7b904cc-9eca-11e7-906d-99a517b92ed3.png)
 
 ### Activating single plugin mode
 
@@ -50,3 +50,7 @@ initialize: function(frameworkParameters) {
 
     ...
 ```
+
+### Configuring the help pane contents
+
+Setting the contents of the help pane works much like [providing custom content for the launchpad](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Launchpad-(Get-Started)#configuration). Simply add a file at `Views/Shared/SinglePluginModeHelp.cshtml` in your region repo. This file be used to populate the help pane in Single Plugin mode.
