@@ -38,7 +38,7 @@ See [Draw & Report](https://github.com/CoastalResilienceNetwork/draw-and-report/
 #### Custom Plugin Print
 Plugin authors can provide a separate, custom print workflow for each plugin they develop. The framework provides a button to initiate the plugin print process, a modal that can be customized by the plugin, and a print-only sandbox element for the plugin to arrange elements for the printed page.
 
-An example of a plugin print workflow can be found in the identify point plugin. This plugin manipulates the position of the map before printing and asks for user input in a modal. Depending on the value of the user input, certain elements are hidden or displayed on the printed page. After printing is done, the plugin restores the map to the position it was at before printing commenced. 
+An example of a plugin print workflow can be found in the [identify point](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/develop/src/GeositeFramework/sample_plugins/identify_point/main.js) plugin. This plugin manipulates the position of the map before printing and asks for user input in a modal. Depending on the value of the user input, certain elements are hidden or displayed on the printed page. After printing is done, the plugin restores the map to the position it was at before printing commenced. 
 
 ##### Options
 
@@ -56,7 +56,7 @@ The following functions should be overwritten in the plugin to customize the plu
 * `mapObject`: an ESRI map object referencing the main map
 * `modalSandbox`: DOM element which gets rendered in the print modal
 
-A function which is called on the plugin object prior to printing, allowing the plugin developer the chance to provide content for the print modal and modify the map. Modal content should be rendered to the `modalSandbox` DOM element. For instance, if you'd like to seek user input before printing, you can add a form element to the sandbox. If there are elements that will be rendered to the printed document outside the map (for instance, a logo or graphic), those elements should be added to the `$printSandbox`. When you are done, resolve the `preModalDeferred` object to allow the print process to proceed.
+A function which is called on the plugin object prior to printing, allowing the plugin developer the chance to provide content for the print modal and to modify the map. Modal content should be rendered to the `modalSandbox` DOM element. For instance, if you'd like to seek user input before printing, you can add a form element to the sandbox. If there are elements that will be rendered to the printed document outside the map (for instance, a logo or graphic), those elements should be added to the `$printSandbox` now (even if these elements may not appear due to user input in the modal, add them here and hide them to ensure they make it into the DOM before printing is started). When you are done, resolve the `preModalDeferred` object to allow the print process to proceed.
 
 `postPrintModal`: `function (postModalDeferred, modalSandbox, mapObject)`
 * `postModalDeferred`: deferred object to resolve after the print modal has been dismissed
