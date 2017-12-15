@@ -51,17 +51,21 @@ The [width, height] of the print modal.
 
 `printModalSize `: `[500, 400]`
 
-A function which is called on the plugin object prior to printing, allowing the construction of a print preview map and sandbox elements.
+A function which is called on the plugin object prior to printing, allowing the plugin developer the chance to provide content for the print modal.
 
-`prePrintModal`:
-
-`postPrintModal`
-
-
-`beforePrint`: `function (printDeferred, $printSandbox, previewMap)`
-* `printDeferred`: deferred object to resolve when the printing can commence
+`prePrintModal`: `function (preModalDeferred, $printSandbox, mapObject, modalSandbox)`
+* `preModalDeferred`: deferred object to resolve when the printing can commence
 * `$printSandbox`: DOM element which the framework provides for printable element arrangement
-* `previewMap`: an ESRI map object for the print preview, if `usePrintPreviewMap` is true
+* `mapObject`: an ESRI map object referencing the main map
+* `modalSandbox`: DOM element which gets rendered in the print modal
+
+`postPrintModal`: `function (postModalDeferred, modalSandbox, mapObject)`
+* `postModalDeferred`: deferred object to resolve after the print modal has been dismissed
+* `modalSandbox`: DOM element which gets rendered in the print modal. Plugins can now check the value of inputs/form elements
+* `mapObject`: an ESRI map object referencing the main map
+
+`postPrintCleanup`: `function (mapObject)`
+* `mapObject`: an ESRI map object referencing the main map
 
 ##### Page orientation
 If you want to lock the user into a particular print orientation (landscape or portrait), you can use the `@page size` directive in your `print.css` file, like so (may only work in chrome):
