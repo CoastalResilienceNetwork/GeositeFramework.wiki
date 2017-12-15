@@ -14,6 +14,8 @@ Plugins can implement a number of properties and functions to configure how the 
 
 **hasCustomPrint**: (optional) `true` or `false`, specifies if the plugin has it's own print workflow. If true, a print button will be added to the plugin title bar that, when clicked, will launch a custom print workflow provided by the plugin.
 
+**hideMinimizeButton**: (optional) `true` or `false`, specifies if the plugin minimize button is shown. 
+
 *Deprecated* **resizable**: (optional) `true` or `false`, specifies if the plugin can be resized by the user by clicking and dragging the bottom-right corner of the plugin container.
 
 #### Duplicating an existing plugin
