@@ -43,15 +43,20 @@ Allow the framework to put a custom print button for this plugin
 
 `hasCustomPrint`: `true | *false*`
 
-Show a print preview map for plugin printing
+Show a modal for plugin printing.
 
-`usePrintPreviewMap`: `true | *false*`
+`usePrintModal`: `true | *false*`
 
-The [width, height] of the print preview map
+The [width, height] of the print modal.
 
-`previewMapSize`: `[500, 400]`
+`printModalSize `: `[500, 400]`
 
 A function which is called on the plugin object prior to printing, allowing the construction of a print preview map and sandbox elements.
+
+`prePrintModal`:
+
+`postPrintModal`
+
 
 `beforePrint`: `function (printDeferred, $printSandbox, previewMap)`
 * `printDeferred`: deferred object to resolve when the printing can commence
