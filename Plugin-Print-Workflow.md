@@ -12,20 +12,21 @@ The following options configure the plugin print workflow.
 
 The following functions should be overwritten in the plugin to customize the plugin print workflow.
 
-`prePrintModal`: `function (preModalDeferred, $printSandbox, mapObject, modalSandbox)`
+`prePrintModal`: `function (preModalDeferred, $printSandbox, $modalSandbox, mapObject)`
 * `preModalDeferred`: deferred object to resolve when the printing can commence
 * `$printSandbox`: DOM element which the framework provides for printable element arrangement
+* `$modalSandbox`: DOM element which gets rendered in the print modal
 * `mapObject`: an ESRI map object referencing the main map
-* `modalSandbox`: DOM element which gets rendered in the print modal
 
 A function which is called on the plugin object prior to printing, allowing the plugin developer the chance to provide content for the print modal and to modify the map. Modal content should be rendered to the `modalSandbox` DOM element. For instance, if you'd like to seek user input before printing, you can add a form element to the sandbox. If there are elements that will be rendered to the printed document outside the map (for instance, a logo or graphic), those elements should be added to the `$printSandbox` now (even if these elements may not appear due to user input in the modal, add them here and hide them to ensure they make it into the DOM before printing is started). When you are done, resolve the `preModalDeferred` object to allow the print process to proceed.
 
-`postPrintModal`: `function (postModalDeferred, modalSandbox, mapObject)`
+`postPrintModal`: `function (postModalDeferred, $printSandbox, $modalSandbox, mapObject)`
 * `postModalDeferred`: deferred object to resolve after the print modal has been dismissed
-* `modalSandbox`: DOM element which gets rendered in the print modal. Plugins can now check the value of inputs/form elements
+* `$printSandbox`: DOM element which the framework provides for printable element arrangement
+* `$modalSandbox`: DOM element which gets rendered in the print modal. Plugins can now check the value of inputs/form elements
 * `mapObject`: an ESRI map object referencing the main map
 
-A function which is called on the plugin object after the "Ok" button has been clicked by the user on the print modal. `modalSandbox` will contain the DOM elements of the print modal. If you previously rendered a form to the modal, you can now read through the elements and find the value of those form fields. Resolve the `postModalDeferred` object to commence with printing.
+A function which is called on the plugin object after the "Ok" button has been clicked by the user on the print modal. `modalSandbox` will contain the DOM elements of the print modal. If you previously rendered a form to the modal, you can now read through the elements and find the value of those form fields. Resolve the `postModalDeferred` object to commence with printing. It's best to resolve this object in a `setTimeout` to push it to the end of the callback and ensure any adjustments to the DOM are rendered before printing. See an [example](https://github.com/CoastalResilienceNetwork/GeositeFramework/blob/36444eda3342c756c257bcf8de6fe24689257ed9/src/GeositeFramework/sample_plugins/identify_point/main.js#L130-L132).
 
 `postPrintCleanup`: `function (mapObject)`
 * `mapObject`: an ESRI map object referencing the main map
@@ -43,3 +44,7 @@ If you want to lock the user into a particular print orientation (landscape or p
 
 ##### Controlling when the print button is displayed
 A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
+
+##### Other tips
+- If you need to override the styles of the legend for printing, add rules to the plugin's `print.css` stylesheet with `!important` flags.
+- To style the contents of the print modal, developers should utilize CSS classes, and should consider wrapping their content in div with a class specific to their plugin.
