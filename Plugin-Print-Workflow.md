@@ -45,6 +45,9 @@ If you want to lock the user into a particular print orientation (landscape or p
 ##### Controlling when the print button is displayed
 A reference to the container print button can be had from the plugin `initialize` argument as `printButton`.  A plugin can control when this button is visible based on its own workflow.
 
+##### Using a custom print button
+A custom print button can be used in addition to the header print button by creating a button element in the plugin body and giving it a class of `plugin-print`. In single plugin mode, adding a print button to the plugin body is required for users to be able to activate the plugin print process.
+
 ##### Other tips
 - If you need to override the styles of the legend for printing, add rules to the plugin's `print.css` stylesheet with `!important` flags.
 - To style the contents of the print modal, developers should utilize CSS classes, and should consider wrapping their content in div with a class specific to their plugin.
