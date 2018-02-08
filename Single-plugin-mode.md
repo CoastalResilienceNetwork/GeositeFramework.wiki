@@ -1,5 +1,3 @@
-**Note: Single plugin mode is still being actively developed. Currently, it is only available on the `develop` branch, and may break from time to time. Framework installations with single plugin mode activated should not yet be deployed to production.**
-
 ## Overview
 
 Single plugin mode (also known as “super web app” mode) is a version of the framework in which only one plugin is available. This plugin will function as a standalone web app within a framework instance adapted specifically for this use case.
