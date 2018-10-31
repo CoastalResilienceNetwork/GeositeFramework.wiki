@@ -1,6 +1,6 @@
 ## Overview
 
-In an effort to make the framework deployable to Azure, AWS, and other web hosts, the framework was converted to a static site. This means that instead of being served from a dynamic webserver and written with a back-end, the framework, when deployed only consists of a series of HTML, JS, and CSS files. This allows for a region to be hosted from Azure Blob storage, AWS S3 static site hosting, or even IIS. 
+In an effort to make the framework deployable to Azure, while still supporting AWS, the framework was converted to a static site. This means that instead of being served from a dynamic web server and written with a back-end, the framework, when deployed only consists of a series of HTML, JS, and CSS files. This allows for a region to be hosted from Azure Blob storage, AWS S3 static site hosting, or even IIS. 
 
 The current back-end of the framework, written in C#/ASP.NET, will be replaced completely by pre-compiled HTML and JavaScript assets that are executed in a web browser. This removes the need for deployment on a web server such as IIS. The existing front-end code was largely unmodified in the conversion process.
 
@@ -19,7 +19,7 @@ The following scripts are in the framework repo in the `scripts` directory, and 
 - update.py - Installs dependencies required by the framework
 - server.py - Runs a development server
 
-When setting up a machine to work on the framework for the first time, first clone the repo (**Until the static site branch has been merged into master, check out the `feature/task-1` branch to use the static version of the framework.**). Then, run the `update.py` script to install the framework depedencies.
+When setting up a machine to work on the framework for the first time, first clone the repo (**Until the static site branch has been merged into master, check out the `feature/task-1` branch to use the static version of the framework.**). Then, run the `update.py` script to install the framework dependencies.
 
 ```bash
 $ python ./scripts/update.py
@@ -38,18 +38,31 @@ INFO:root:Now serving on http://localhost:54634
 
 With the development server running, edit the files using your code editor of choice, refresh the development site in your browser, and you should see your changes.
 
+If you want to work on a plugin, clone the plugin repo to the plugin folder of the framework. Restart the development web server and the plugin should now be included in the framework. Edit the plugin files in your code editor of choice, refresh the framework in the browser, and you should see your changes.
+
+You can also use the build tool to setup a development environment. See the [README](https://github.com/CoastalResilienceNetwork/geosite-framework-build/tree/static-site#using-the-build-script-to-set-up-a-development-environment) for more details. Once you have the environment setup, use the development scripts as described above. 
+
 ## Deploying
 
-The existing geosite build tool has been modified to build the static site, but the script usage has not changed. You can use the same commands as you did to generate installers for the C# version of the site for the static version of the site.
+The existing geosite build tool has been modified to build the static site, but the script usage has largely not changed. You can use the same commands as you did to generate installers for the C# version of the site for the static version of the site. Below is an overview of how the script behavior has changed.
 
 **Until the static site branch has been merged into master, check out the `static-site` branch to build the static version of the framework.  Also, you have to specify the --framework-branch feature/task-1. This is because the static site is on it's own branch. Once it is merged into master, you will no longer have to specify this option to build the static version.**
 
-The build tool has been modified in two ways. First is that it will now fail if there is a configuration error with the region you are trying to build. For example, if the `region.json` for the site is not formatted correctly, you will see an error like this when running the build tool:
+The first change is that the tool will now fail if there is a configuration error with the region you are trying to build. For example, if the `region.json` for the site is not formatted correctly, you will see an error like this when running the build tool:
 
 ```bash
 Failed! Check that your region.json config file is properly formatted. Expecting , delimiter: line 3 column 5 (char 27)
 ```
 
-The other change to the build tool is that instead of outputing an installer, it outputs a zipfile. This zipfile contains the built static site, which is ready to be deployed to the hosting platform of your choice.
+Another change to the build tool is that instead of outputting an installer, it outputs a zipfile. This zipfile contains the built static site, which is ready to be deployed to the hosting platform of your choice. The `--dev` and `--prod` arguments now set the build tool to use the `development` and `prod` branch, respectively, instead of installing a region.
 
-The [README](https://github.com/CoastalResilienceNetwork/geosite-framework-build/blob/master/README.md) for the build tool contains [more details](https://github.com/CoastalResilienceNetwork/geosite-framework-build/tree/static-site#installing-a-region) for deploying a region.
+The [README](https://github.com/CoastalResilienceNetwork/geosite-framework-build/blob/static-site/README.md) for the build tool contains [more details](https://github.com/CoastalResilienceNetwork/geosite-framework-build/tree/static-site#installing-a-region) for deploying a region.
+
+Also, included in the zipfile are several `version.txt` files. These files contain the git commit sha of the deployed version of the region repo, framework repo, and plugin repos. When the is deployed, these files can be accessed online and will help confirm which versions of the framework components are deployed. The region and framework versions are contained in a single `version.txt` file, which is saved at the root of the site. It's contents look like this:
+
+```
+36f94b2
+013143b
+```
+
+The first line is the sha of the framework, and the second line is the sha of the region. For each plugin, the `version.txt` file is stored in the root of the plugin folder for each plugin.
