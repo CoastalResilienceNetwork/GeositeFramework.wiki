@@ -21,6 +21,8 @@ The following scripts are in the framework repo in the `scripts` directory, and 
 
 When setting up a machine to work on the framework for the first time, first clone the repo (**Until the static site branch has been merged into master, check out the `feature/task-1` branch to use the static version of the framework.**). Then, run the `update.py` script to install the framework dependencies.
 
+> If you have [Docker](https://www.docker.com/) installed on your system, you can use the provided Docker image for development. Just add `-d` to the below scripts, and they will be run through Docker instead of on your local host. The advantage of using Docker is that you don't have to install the framework Python requirements on your local machine.
+
 ```bash
 $ python ./scripts/update.py
 INFO:root:Updating python dependencies...
@@ -33,8 +35,6 @@ Once the dependencies have been installed, run the development server.
 $ python ./scripts/server.py
 INFO:root:Now serving on http://localhost:54634
 ```
-
-> If you have [Docker](https://www.docker.com/) installed on your system, you can use the provided Docker image for development. Just add `-d` to the above scripts, and they will be run in through Docker instead of on your local host. The advantage of using Docker is that you don't have to install the framework Python requirements on your local machine.
 
 With the development server running, edit the files using your code editor of choice, refresh the development site in your browser, and you should see your changes.
 
