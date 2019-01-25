@@ -167,3 +167,9 @@ Extensive configuration is available for the launchpad "Get Started" app.  Docum
 
 #### legend
 The framework legend can be customized and has documentation [here](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Legend) 
+
+#### singlePluginMode
+Indicates whether or not single plugin mode is active. More documentation is available [here](https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Single-plugin-mode).
+
+#### appIntro
+Indicates wether or not the region contains components for app intro mode (a.k.a story mode) and should be built as such. The [resilient-coastal-cities-region](https://github.com/CoastalResilienceNetwork/resilient-coastal-cities-region) is a good example to see what is required for app intro mode. If this attribute is set to `true` in the region.json file, the build tool will build the site so that the app intro components become the homepage of the region, and the framework site is embedded in the app intro page.
