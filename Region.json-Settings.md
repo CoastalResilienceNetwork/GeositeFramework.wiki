@@ -59,7 +59,7 @@ Example:
 ```
 
 #### googleAnalyticsPropertyId
-string such as "UA-11110260-0" for the google Analytics property ID that this application is tracked by.
+a set universal google Analytics property ID 'UA-7401895-54' that all regions and applications are tracked by. This ID is hard coded in the geosite framework level and is only added when a region is built to prod. This prevents dev and sandbox builds from being tracked in Google Analytics. As of 5/24/19, the former googleAnalyticsPropertyId in region.json are no longer considered during a build. 
 
 ```json
 "googleAnalyticsPropertyId": "UA-11110260-0"
