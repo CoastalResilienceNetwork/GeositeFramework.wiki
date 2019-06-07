@@ -65,23 +65,7 @@ a set universal google Analytics property ID that all regions and applications a
 "googleAnalyticsPropertyId": "UA-7401895-54"
 ```
 #### googleUrlShortenerApiKey
-To generate and include an API Key to allow the Google URL shortner to continue to work, follow these instructions:
-
-1. Visit https://console.developers.google.com
-1. To to the "APIs & auth > apis" section
-1. Under "Other Popular APIs" go to the "URL Shortner" link
-1. Click the Blue Button "Enable API"
-
-Now you have to generate your API key:
-
-1. Under "APIs & auth > Credentials" section
-1. Public API access
-1. Key for Browser applications. If one exists, copy the API key value, otherwise "Create New Key"
-1. Select the option for Browser Key and leave the next text box blank. Hit Create and then copy the API key
-
-In region.json, you have to enter is like this:
-
-`"googleUrlShortenerApiKey": "[your API Key]",`
+The Google URL shortener service has been deprecated so this property is no longer used by the framework.  URL shortening is now provided by Re.brandly and is hard coded at the framework level.  The service is only used on production sites to prevent dev and sandbox builds from using limited service requests.  If included it will be ignored by the framework, otherwise it can be removed from region.json altogether.
 
 #### initialExtent
 The coordinates for the map extent when the regoin site loads initially
