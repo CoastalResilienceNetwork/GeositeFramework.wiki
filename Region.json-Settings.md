@@ -59,11 +59,12 @@ Example:
 ```
 
 #### googleAnalyticsPropertyId
-a set universal google Analytics property ID that all regions and applications are tracked by. This ID is hard coded in the geosite framework level and is only added when a region is built to prod. This prevents dev and sandbox builds from being tracked in Google Analytics. As of 5/24/19, the former googleAnalyticsPropertyId in region.json are no longer considered during a build. 
+As of 5/24/19, the former googleAnalyticsPropertyId in region.json is no longer considered during a build. A universal google Analytics property ID that all regions and applications are tracked by is hard coded in the geosite framework src/template_index.html 
 
-```json
-"googleAnalyticsPropertyId": "UA-7401895-54"
-```
+var gaId = "UA-7401895-56";  is automatically assigned to any region built to dev and is connected to the "Universal Dev" Google Analytics Property ID.
+
+var gaId = "UA-7401895-54";   is only assigned when a region is built to production. This prevents the "Overall Network" Google Analytics Property from tracking activity on dev.
+
 #### googleUrlShortenerApiKey
 The Google URL shortener service has been deprecated so this property is no longer used by the framework.  URL shortening is now provided by Re.brandly and is hard coded at the framework level.  The service is only used on production sites to prevent dev and sandbox builds from using limited service requests.  If included it will be ignored by the framework, otherwise it can be removed from region.json altogether.
 
