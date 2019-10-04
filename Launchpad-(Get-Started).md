@@ -28,4 +28,11 @@ Further customization can be supplied to a Launchpad instance by overriding some
 1. Open the app and navigate to the area of interest, set the preferred scenario, and add regional planning as necessary. 2. Once finished, click the Wrench icon on the right side of the screen below the zoom buttons 
 3. Click Save & Share
 4. Copy the contents from the line “Need the save code for this map? Get it here”
-5. Follow the directions in the region.json settings section of the wiki to update Get Started via the region.json. https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Region.json-Settings 
+5. Open the region.json, remove the "plugins", add the`scenarios` (array), and paste the save code as shown below:
+               
+               "plugins": [               
+                   { 
+                       "title": "<img src='img/flood_slr.png' hspace=10>Flood and Sea Level Rise",
+                       "description": "Shows flooding potential",
+                       "scenarios": "URL for Save Code"
+                   }, 
