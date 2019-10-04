@@ -18,8 +18,14 @@ The launchpad can be configured in two ways in the region.json, which can also b
 
 Alternatively, you can add a key `html: true`, which will supersede any values in the `title` and `description` fields.  Instead, it will load up HTML content from the local path `Views/Shared/CustomLaunchPadContent.cshtml`.  Simply add a file in that directory of your region repo, and set `html: true` in the config and it will be loaded.  This can be coupled with `plugins`, `scenarios` and `partners` as well.
 
-For truly custom launchpad implementations, simple remove the `launchpad` key from the configuration and implement a custom app to replace it.
+For truly custom launchpad implementations, remove the `launchpad` key from the configuration and implement a custom app to replace it. See https://github.com/CoastalResilienceNetwork/nyadaptation-region/blob/master/Views/Shared/CustomLaunchPadContent.cshtml for an example.
 
 #### Overrides
 Further customization can be supplied to a Launchpad instance by overriding some plugin settings.  Add any of the following keys to an `overrides.json` file in the region repo `plugins/launchpad` directory to set custom properties: `toolbarName`, `fullname`, `size` and `width`.
 
+#### Create "Go To" maps
+
+1. Open the app and navigate to the area of interest, set the preferred scenario, and add regional planning as necessary. 2. Once finished, click the Wrench icon on the right side of the screen below the zoom buttons 
+3. Click Save & Share
+4. Copy the contents from the line “Need the save code for this map? Get it here”
+5. Follow the directions in the region.json settings section of the wiki to update Get Started via the region.json. https://github.com/CoastalResilienceNetwork/GeositeFramework/wiki/Region.json-Settings 
