@@ -28,7 +28,7 @@ Further customization can be supplied to a Launchpad instance by overriding some
 1. Open the app and navigate to the area of interest, set the preferred scenario, and add regional planning as necessary. 2. Once finished, click the Wrench icon on the right side of the screen below the zoom buttons 
 3. Click Save & Share
 4. Copy the contents from the line “Need the save code for this map? Get it here”
-5. Open the region.json, remove the "plugins", add the`scenarios` (array), and paste the save code as shown below:
+5. Open the region.json, remove the "pluginName", add the`scenarios` (array), and paste the save code as shown below:
                
                "plugins": [               
                    { 
